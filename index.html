@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Balance</title>
+    <meta name="description" content="A private finance tracker that lives on your phone." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+
+    <!-- Runs before first paint so the app never flashes the wrong theme. -->
+    <meta id="theme-color" name="theme-color" content="#07090d" />
+    <script>
+      (function () {
+        var pref = 'system';
+        try {
+          pref = JSON.parse(localStorage.getItem('balance:v1') || '{}').prefs.theme || 'system';
+        } catch (e) {}
+        var dark = pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('theme-color').content = dark ? '#07090d' : '#e9eef6';
+      })();
+    </script>
+
+    <!-- iPhone Home Screen app -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Balance" />
+    <!-- "default" keeps the clock readable in light mode. "black-translucent" forces white text and
+         has been unreliable since iOS 26.1 (the top inset can report 0). -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+    <!-- Launch images: iPhone 15 / 15 Pro / 16 (393 x 852 @3x) -->
+    <link
+      rel="apple-touch-startup-image"
+      href="./splash/iphone15-light.png"
+      media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./splash/iphone15-dark.png"
+      media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Balance needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
